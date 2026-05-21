@@ -105,10 +105,16 @@ pnpm start              # 启动生产服务器
 
 | 文件 | 用途 |
 |------|------|
-| `app/workspace/page.tsx` | 主工作区页面 |
-| `lib/openrouter.ts` | AI API 调用 |
-| `lib/workflow-diff.ts` | 版本对比逻辑 |
-| `components/workspace-navbar.tsx` | 导航栏 |
+| `app/workspace/page.tsx` | 主工作台页面 |
+| `app/page.tsx` | 首页（Hero + 模板展示） |
+| `components/blueprint-editor.tsx` | 蓝图可视化编辑器 |
+| `components/workspace-container.tsx` | 工作台容器（故事+蓝图双视图） |
+| `components/requirement-clarification.tsx` | AI 需求澄清组件 |
+| `lib/openrouter.ts` | AI API 调用（需求分析+蓝图生成） |
+| `lib/blueprint-export.ts` | 蓝图导出（n8n/JSON/Markdown） |
+| `lib/examples.ts` | 行业模板数据 |
+| `lib/i18n.ts` | 中英文国际化 |
+| `components/navbar.tsx` | 导航栏 |
 | `.env.local` | 本地环境变量（不要提交！） |
 
 ---
