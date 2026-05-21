@@ -1,55 +1,63 @@
-# Workflow Studio - 从 Idea 到 PRD 工作流
+# Idea2PRD - 从想法到产品蓝图
 
-> 使用 AI 将自然语言描述转换为可视化的 n8n 工作流，支持多版本管理和智能对比
+> 使用 AI 将自然语言想法转化为用户故事和可视化产品蓝图，支持优先级管理、多格式导出和中英双语
 
 ## ✨ 核心功能
 
-### 🤖 AI 生成工作流
-用自然语言描述需求，AI 自动生成 n8n 格式的工作流 JSON
+### 💡 Idea → Story → Blueprint 工作流
+三步将模糊的想法转化为可执行的产品蓝图：
+1. **Idea（想法输入）** — 用自然语言描述你的产品想法
+2. **Story（用户故事）** — AI 自动分析需求，提取角色和功能，生成用户故事
+3. **Blueprint（产品蓝图）** — 生成可视化蓝图，包含优先级、模块分组和技术说明
 
-**示例**：
-```
-创建一个订单处理流程：
-1. 接收订单webhook
-2. 检查库存
-3. 如果库存充足，调用支付API
-4. 创建发货单
-5. 发送通知邮件
-```
+### 🔍 AI 需求澄清
+AI 分析你的需求描述，自动提取：
+- 关键角色（标注置信度：高/中/低）
+- 核心功能点
+- 标准格式的用户故事（As a... I want... So that...）
 
-AI 会自动生成包含 5-6 个节点的完整工作流。
+### 🎨 产品蓝图编辑器
+基于 React Flow 的可视化蓝图编辑器：
+- 🟢 P0（MVP 核心功能）
+- 🟡 P1（重要功能）
+- 🔵 P2（增强功能）
+- ⚪ P3（未来规划）
+- 📝 便签注释支持
+- 📦 模块/阶段/层级分组
+- 🔗 用户故事 ↔ 蓝图节点双向关联
 
-### 📊 可视化工作流
-使用 React Flow 实时渲染工作流节点和连接：
-- 🟢 绿色 = 新增节点
-- 🟡 黄色 = 修改节点
-- ⚪ 白色 = 未修改节点
+### 📥 多格式导出
+- **n8n 工作流** — 直接导入 n8n 运行
+- **JSON** — 完整蓝图数据
+- **Markdown** — 产品文档
+- 支持按优先级筛选导出
 
 ### 🔄 版本管理
 - 自动保存每个版本（v1, v2, v3...）
 - 选择任意两个版本进行对比
-- 显示新增、修改、删除的节点
+- 高亮显示新增、修改、删除的节点
 
-### 💬 AI 助手
-实时与 AI 对话，优化和完善工作流：
-- "如何优化这个流程？"
-- "添加错误处理逻辑"
-- "生成测试数据"
+### 📋 行业模板
+6 个预置模板，一键填充到工作台：
+- 🛒 电商系统
+- 🎓 在线教育
+- 💬 社交应用
+- 🏢 SaaS 工具
+- 💳 支付订阅
+- 🤖 AI 助手
 
-### 🎨 场景图生成
-为工作流生成配套的场景插图（DALL-E 3）
+### 🌍 中英双语
+完整的中英文界面和 AI 生成支持，自动检测输入语言
 
 ## 🏗️ 技术栈
 
-| 技术 | 用途 |
-|------|------|
-| **Next.js 16** | 全栈框架 |
-| **TypeScript** | 类型安全 |
-| **Supabase** | 数据库 + 认证 |
-| **OpenRouter** | AI API（Claude + DALL-E 3） |
-| **React Flow** | 工作流可视化 |
-| **shadcn/ui** | UI 组件 |
-| **jsondiffpatch** | JSON 对比 |
+- **Next.js 16** — 全栈框架
+- **TypeScript** — 类型安全
+- **Supabase** — 数据库 + 认证
+- **OpenRouter** — AI API（Claude 3.5 Sonnet）
+- **React Flow** — 蓝图可视化
+- **shadcn/ui** — UI 组件库
+- **jsondiffpatch** — 版本对比
 
 ## 🚀 快速开始
 
@@ -87,114 +95,119 @@ pnpm dev
 
 ## 📖 使用指南
 
-### 生成你的第一个工作流
+### 从想法到蓝图
 
 1. **注册/登录**
-   - 访问 `/login`
-   - 使用邮箱注册
-   - 验证邮箱（检查收件箱）
+   - 访问 `/login`，使用邮箱注册并验证
 
-2. **生成工作流**
-   - 进入 `/workspace`
-   - 在左侧输入需求描述
-   - 点击"生成工作流"
+2. **输入想法**
+   - 进入 `/workspace`（或从首页选择行业模板）
+   - 在左侧输入产品需求描述
 
-3. **保存版本**
-   - 点击顶部"保存"按钮
-   - 版本号自动递增
+3. **需求澄清**
+   - AI 自动分析需求，提取角色和功能
+   - 选择相关角色和功能，生成用户故事
 
-4. **版本对比**
-   - 修改需求，重新生成
-   - 保存为新版本
-   - 在顶部选择两个版本进行对比
+4. **生成蓝图**
+   - 基于用户故事生成可视化产品蓝图
+   - 自动分配优先级（P0-P3）和模块分组
 
-5. **与 AI 对话**
-   - 在左侧"AI 助手"输入问题
-   - AI 会基于当前工作流给出建议
+5. **编辑和导出**
+   - 在蓝图编辑器中调整节点、优先级和分组
+   - 导出为 n8n 工作流、JSON 或 Markdown
+
+6. **版本管理**
+   - 保存版本，对比不同迭代的变化
 
 ## 🎯 应用场景
 
 ### ✅ 适合的场景
-- **流程化需求**：用户注册、订单处理、数据同步
-- **自动化工作流**：定时任务、webhook 触发、API 集成
-- **业务逻辑可视化**：将复杂逻辑转换为清晰的流程图
+- **产品需求分析**：将模糊想法转化为结构化的用户故事和蓝图
+- **MVP 规划**：通过优先级系统（P0-P3）确定 MVP 范围
+- **流程化需求**：订单处理、用户注册、数据同步等工作流
+- **跨语言团队**：中英双语支持，方便国际化团队协作
 
 ### ❌ 不适合的场景
-- UI/UX 设计需求
-- 纯前端交互逻辑
-- 视觉风格描述
+- UI/UX 视觉设计
+- 纯前端交互原型
+- 已有详细 PRD 的项目
 
 ## 📁 项目结构
 
 ```
 idea2prd/
 ├── app/
-│   ├── workspace/          # 主工作台页面
-│   └── login/              # 登录页面
-├── lib/
-│   ├── openrouter.ts       # AI API 调用
-│   ├── supabase.ts         # Supabase 客户端
-│   ├── workflow-diff.ts    # 版本对比逻辑
-│   └── db/                 # 数据库操作
-│       ├── projects.ts
-│       └── versions.ts
-├── types/
-│   └── workspace.ts        # 类型定义
+│   ├── page.tsx                # 首页（Hero + 模板展示）
+│   ├── workspace/page.tsx      # 主工作台（蓝图编辑）
+│   ├── login/page.tsx          # 登录页面
+│   ├── pricing/page.tsx        # 定价页面
+│   └── faq/page.tsx            # 常见问题
 ├── components/
-│   └── ui/                 # shadcn/ui 组件
+│   ├── blueprint-editor.tsx    # 蓝图可视化编辑器
+│   ├── workspace-container.tsx # 工作台容器（故事+蓝图双视图）
+│   ├── requirement-clarification.tsx # AI 需求澄清
+│   ├── user-story-board.tsx    # 用户故事看板
+│   ├── export-dialog.tsx       # 多格式导出对话框
+│   ├── three-step-flow.tsx     # 首页三步流程展示
+│   ├── animated-background.tsx # 粒子动画背景
+│   ├── hero-cta-button.tsx     # 首页 CTA 按钮
+│   ├── navbar.tsx              # 导航栏
+│   └── ui/                     # shadcn/ui 组件
+├── lib/
+│   ├── openrouter.ts           # AI API（需求分析+蓝图生成）
+│   ├── blueprint-export.ts     # 蓝图导出（n8n/JSON/Markdown）
+│   ├── examples.ts             # 行业模板数据
+│   ├── i18n.ts                 # 中英文国际化
+│   ├── supabase.ts             # Supabase 客户端
+│   ├── workflow-diff.ts        # 版本对比逻辑
+│   └── db/                     # 数据库操作
+├── types/
+│   └── workspace.ts            # 类型定义（蓝图、用户故事等）
 └── docs/
-    ├── supabase-setup.sql  # 数据库初始化脚本
-    ├── DEPLOYMENT.md       # 部署指南
-    └── workspace-design.md # 设计文档
+    ├── supabase-setup.sql      # 数据库初始化脚本
+    ├── DEPLOYMENT.md           # 部署指南
+    └── GIT_WORKFLOW.md         # Git 工作流程
 ```
 
 ## 🔧 核心概念
 
-### n8n 工作流格式
+### 产品蓝图（Blueprint）
+
+蓝图扩展了 n8n 工作流格式，增加了产品规划所需的元数据：
 
 ```typescript
-interface N8nWorkflow {
-  nodes: Array<{
-    id: string
-    type: string              // 节点类型，如 "n8n-nodes-base.webhook"
-    name: string              // 显示名称
-    position: [number, number] // [x, y] 坐标
-    parameters: object        // 节点配置
-  }>
-  connections: {
-    [nodeId: string]: {
-      main: Array<Array<{
-        node: string          // 目标节点 ID
-        type: string
-        index: number
-      }>>
-    }
-  }
+interface BlueprintNode extends N8nNode {
+  priority?: 'P0' | 'P1' | 'P2' | 'P3'  // MVP 优先级
+  groupId?: string                        // 所属模块分组
+  userStoryIds?: string[]                 // 关联的用户故事
+  technicalNotes?: string                 // 技术说明
 }
 ```
 
-### 版本对比算法
+### 完整工作流
 
-使用 `jsondiffpatch` 对比两个工作流 JSON：
-1. 检测新增/删除/修改的节点
-2. 检测连接变化
-3. 在可视化中高亮差异
+```
+想法输入 → AI 需求澄清 → 角色/功能提取 → 用户故事生成 → 产品蓝图 → 导出
+```
 
 ## 🌟 亮点
 
-- **零学习成本**：用自然语言描述需求，无需了解 n8n 语法
-- **可视化对比**：直观看到每次迭代的变化
-- **AI 原生**：从生成到优化，全程 AI 辅助
-- **可执行原型**：生成的 JSON 可直接导入 n8n 运行
+- **零学习成本**：用自然语言描述想法，AI 完成需求分析
+- **结构化输出**：从模糊想法到用户故事再到可视化蓝图
+- **MVP 聚焦**：P0-P3 优先级系统帮助确定 MVP 范围
+- **可执行原型**：蓝图可导出为 n8n 工作流直接运行
+- **中英双语**：界面和 AI 生成均支持中英文
+- **行业模板**：6 个预置模板快速启动
 
 ## 🛣️ Roadmap
 
-- [ ] 支持导出为 n8n 可导入文件
+- [x] ~~支持导出为 n8n 可导入文件~~ ✅
+- [x] ~~工作流模板库~~ ✅（6 个行业模板）
 - [ ] 集成真实 n8n 执行引擎
-- [ ] 工作流模板库
 - [ ] 团队协作编辑
 - [ ] 工作流执行历史
 - [ ] 性能监控面板
+- [ ] 更多行业模板
 
 ## 🤝 贡献
 
